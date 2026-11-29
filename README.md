@@ -6,10 +6,10 @@ Ein einfaches, **kostengünstiges Return-to-Home (RTH) System** auf Basis des **
 
 > **Zentraler Quellcode:**  
 > Den vollständigen Programmcode für dieses Projekt findest du im Haupt-Repository:  
-> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com)**
+> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com/Networker-001/oXs_on_RP2040-add-ons)**
 > 
 > Die `FrSky_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
-> **[Networker-001/oXs_on_RP2040-add-ons/Config](https://github.com/tree/main/Config))**
+> **[Networker-001/oXs_on_RP2040-add-ons/Config](https://github.com/Networker-001/oXs_on_RP2040-add-ons/tree/main/Config))**
 ---
 
 ## Das Grundprinzip: Einfach, sicher und günstig
@@ -132,7 +132,7 @@ Bei **ELRS / CRSF** überträgt oXs zusätzlich das Text-Telemetriefeld **`FM` (
 
 ## Firmware aufspielen
 
-1. Lade die passende Firmware-Datei für dein System (z. B. **`RTH_CRSF.uf2`** für ELRS/CRSF) unter [`Config`](https://github.com) herunter.
+1. Lade die passende Firmware-Datei für dein System (z. B. **`RTH_CRSF.uf2`** für ELRS/CRSF) unter [`Config`](https://github.com/Networker-001/oXs_on_RP2040-add-ons/tree/main/Config) herunter.
 2. Halte die **BOOT-Taste** auf dem RP2040-Board gedrückt, während du es per USB mit dem PC verbindest.
 3. Kopiere die heruntergeladene `.uf2`-Datei einfach auf das neu erscheinende Laufwerk `RPI-RP2`.
 4. Öffne **CoolTerm**, prüfe oder passe die Werte (wie `RTD`, `RTS`, `RTA`, `RTT`, `RTG`) an und speichere Änderungen mit `SAVE`.
@@ -167,4 +167,4 @@ Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über de
 
 Für EdgeTX-Sender mit Farbdisplay steht ein passendes **GPS Homer Widget** zur Verfügung, das die aktuelle Position, Flugrichtung und Entfernung zum Home-Punkt übersichtlich auf dem Sender-Bildschirm anzeigt:
 
-* **Widget-Download & Anleitung:** **[EdgeTX GPS Homer Widget](https://github.com)**
+* **Widget-Download & Anleitung:** **[EdgeTX GPS Homer Widget](https://github.com/Networker-001/Widgets/tree/main/EdgeTX/GPS%20Homer)**
