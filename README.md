@@ -6,10 +6,10 @@ Ein einfaches, **kostengünstiges Return-to-Home (RTH) System** auf Basis des **
 
 > **Zentraler Quellcode:**  
 > Den vollständigen Programmcode für dieses Projekt findest du im Haupt-Repository:  
-> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com/Networker-001/oXs_on_RP2040-add-ons)**
+> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com)**
 > 
 > Die `FrSky_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
-> **[Networker-001/oXs_on_RP2040-add-ons/Config](https://github.com/Networker-001/oXs_on_RP2040-add-ons/tree/main/Config))**
+> **[Networker-001/oXs_on_RP2040-add-ons/Config](https://github.com/tree/main/Config))**
 ---
 
 ## Das Grundprinzip: Einfach, sicher und günstig
@@ -34,17 +34,19 @@ Im Gegensatz zu ausgewachsenen Autopiloten (wie INAV oder ArduPilot) bleibt dies
 
 ---
 
-## So funktioniert der Rückflug in der Praxis
+## So funktioniert der Rückflug in der Praxis (Die 3 Flugphasen)
 
 ![Flugbahn Diagramm](images/approach.jpg)
 *Das Modell steuert den Zielkreis tangential an und geht ohne Überschwingen in einen Rechtskreis über.*
 
-1. **Automatischer Home-Punkt (Anzeige im Feld `Sats`):** Nach dem Einschalten prüft oXs den GPS-Empfang und zeigt den Status direkt durch einen Offset im Telemetriefeld **`Sats`** an:
-   * **Unter `50`:** Noch kein stabiler 3D-Fix.
-   * **Ab `50` (`50` + Satellitenanzahl, z. B. `58`):** Stabiler GPS-Fix erkannt – der 9-Sekunden-Countdown zum Speichern läuft.
+1. **Automatischer Home-Punkt (Anzeige im Feld `Sats` & `FM`):** Nach dem Einschalten prüft oXs den GPS-Empfang und zeigt den Status sowohl durch einen Offset im Telemetriefeld **`Sats`** als auch im Klartext im ELRS-Sensor **`FM`** an:
+   * **Unter `50` (`FM`: `WAIT`):** Noch kein stabiler 3D-Fix.
+   * **Ab `50` (`50` + Satellitenanzahl, z. B. `58` / `FM`: `LOCKING`):** Stabiler GPS-Fix erkannt – der 9-Sekunden-Countdown zum Speichern läuft.
    * **Ab `100` (`100` + Satellitenanzahl, ab `106`):** Nach 9 Sekunden stabilem Empfang ist der Startpunkt als **Home-Position** gespeichert und RTH ist startklar.
-2. **RTH aktivieren:** Legst du im Flug den RTH-Schalter am Sender um, berechnet oXs den optimalen Kurs zurück zu einem virtuellen Kreis um deinen Standort.
-3. **Anflug und Kreisen:** Das Modell dreht auf die Kreisbahn ein, fliegt geradlinig darauf zu und geht weich in einen **kontinuierlichen Rechtskreis** über dem Startpunkt über – so lange, bis du RTH wieder ausschaltest oder selbst steuerst.
+2. **RTH aktivieren – Die drei aktiven Flugphasen:** Legst du im Flug den RTH-Schalter am Sender um, steuert oXs das Modell in drei nahtlos ineinander übergehenden Phasen zurück:
+   * **Phase 1 – Starke Umkehrkurve (`TURN`):** Fliegt das Modell noch schräg oder vom Startpunkt weg (Kursabweichung zur Tangente größer als `RTT`, Standard `45°`), lenkt oXs kräftig in Richtung Einstiegspunkt um.
+   * **Phase 2 – Tangentiales Anfliegen (`APPROACH`):** Sobald die Nase bis auf `45°` an die Tangente herangedreht ist, führt oXs das Modell über `arcsin(R / D)` exakt auf den rechten Kreisrand zu. Bei aktiviertem **`RTA=Y`** (adaptive Lernfunktion) misst oXs aus der verstrichenen Zeit und der echten Drehgeschwindigkeit (`°/s`), wie wendig das Modell reagiert, und nimmt das Ruder rechtzeitig vor Erreichen des Leitstrahls zurück, um Schlangenlinien zu verhindern.
+   * **Phase 3 – Orbit / Kreisflug (`ORBIT`):** Am Kreisrand geht das Modell weich in einen **kontinuierlichen Rechtskreis** um den Startpunkt über. Kommt es der Kreismitte zu nahe, greift automatisch der **Pilotenschutz (`PILOT`)** und stellt das Ruder auf `0` (Geradeausflug), bis der Sicherheitsabstand wieder erreicht ist. *(Alternativ kann über `RTO=N` ein reiner Direktflug zum Startpunkt gewählt werden.)*
 
 ---
 
@@ -60,14 +62,20 @@ Die hier bereitgestellten Firmware-Dateien sind bereits nach dem jeweiligen Empf
 | **GPS TX (vom RP2040 zum GPS RX)** | `_pinGpsTx 0X1C` | **GPIO 28** | `GPS_TX=28` |
 | **GPS RX (vom GPS TX zum RP2040)** | `_pinGpsRx 0X1D` | **GPIO 29** | `GPS_RX=29` |
 | **Empfänger-Protokoll** | `_protocol 'C'` | **ELRS / CRSF** | `PROTOCOL=C` |
-| **Ziel-Kreisradius (RTD)** | `_rth_radius 60` *(Standard)* | **60 m** | `RTD=60` |
-| **Mindestgeschwindigkeit (RTS)** | `_rth_min_speed 5` *(Standard)* | **5 km/h** | `RTS=5` |
+| **RTH Hauptschalter (RTH)** | `_rth_on 1` | **Aktiv (`Y`)** | `RTH=Y` |
+| **Ziel-Kreisradius (RTD)** | `_rth_min_Dist 60` | **60 m** | `RTD=60` |
+| **Mindestgeschwindigkeit (RTS)** | `_rth_min_Speed 12` | **12 km/h** | `RTS=12` |
+| **Orbit-Modus (RTO)** | `_rth_orbit true` | **Orbit (`Y`)** | `RTO=Y` |
+| **Adaptive APPROACH-Lernfunktion (RTA)** | `_rth_adapt 1` | **Aktiv (`Y`)** | `RTA=Y` |
+| **Grenze TURN / APPROACH (RTT)** | `_rth_turn 45` | **45°** | `RTT=45` |
+| **Steuersignal-Verstärkung (RTG)** | `_rth_gain 100` | **100 %** | `RTG=100` |
 | **Primärer RC-Eingang (PRI)** | `_pinPrimIn 0XFF` | Deaktiviert | `PRI=255` |
 | **INAV LTM Eingang / Konverter** | `_inav_ltm 0X00` | Deaktiviert | `CONV=0` |
-
 ---
 
-## Komplette Konfiguration am PC (USB-Terminal)
+## Komplette Konfiguration am PC (USB-Terminal) & per ELRS Lua-Skript
+
+Bei Verwendung von **ELRS / CRSF (`PROTOCOL=C`)** lassen sich alle RTH-Parameter nicht nur per USB-Terminal, sondern auch bequem **kabellos am Platz über das ExpressLRS-Lua-Skript** auf dem Sender (unter *Other Devices -> oXs*) einstellen und speichern.
 
 Für Anpassungen über USB empfiehlt sich das kostenlose und einsteigerfreundliche Programm **[CoolTerm](https://the-meiers.org)** (verfügbar für Windows, macOS und Linux). Es erfordert keine Installation und ermöglicht das bequeme Einfügen von Befehlen per Kopieren und Einfügen.
 
@@ -81,30 +89,53 @@ Für Anpassungen über USB empfiehlt sich das kostenlose und einsteigerfreundlic
 
 Bestehende Werte lassen sich jederzeit anpassen und mehrere Befehle mit `;` kombinieren:
 
-| Befehl | Bedeutung | Empfehlung / Hinweise |
-| :--- | :--- | :--- |
-| `PROTOCOL=<Typ>` | Empfänger-Protokoll | `C` = ELRS/CRSF (Standard), `S` = FrSky S.Port, `F` = FrSky FBus, `J` = Jeti Ex, `H` = HoTT |
-| `TLM=<Pin>` | Telemetrie-Pin zum Empfänger | Standard: `0` (GPIO 0) |
-| `PRI=<Pin>` | RC-Kanal-Eingang vom Empfänger | Nur nötig, wenn oXs auch Servos oder den internen Gyro steuern soll (sonst deaktiviert) |
-| `GPS_TX=<Pin>` | TX-Pin zum GPS-Modul (an GPS RX) | Standard: `28` (GPIO 28) |
-| `GPS_RX=<Pin>` | RX-Pin vom GPS-Modul (an GPS TX) | Standard: `29` (GPIO 29) |
-| `RTD=<Meter>` | **Ziel-Kreisradius** um den Startpunkt | RC-Car (Test): `3`–`5` m \| Segler / Motormodell: `60`–`80` m |
-| `RTS=<km/h>` | **Mindestgeschwindigkeit** für Lenkbefehle | RC-Car (Test): `1`–`3` km/h \| Segler / Motormodell: `3`–`12` km/h |
-| `SAVE` | **Einstellungen dauerhaft speichern** | Nach `SAVE` den RP2040 einmal neu starten (Strom trennen / Reset) |
+| Befehl | ELRS-Lua-Feld | Bedeutung | Empfehlung / Hinweise |
+| :--- | :--- | :--- | :--- |
+| `PROTOCOL=<Typ>` | – | Empfänger-Protokoll | `C` = ELRS/CRSF (Standard), `S` = FrSky S.Port, `F` = FrSky FBus, `J` = Jeti Ex, `H` = HoTT |
+| `TLM=<Pin>` | – | Telemetrie-Pin zum Empfänger | Standard: `0` (GPIO 0) |
+| `PRI=<Pin>` | – | RC-Kanal-Eingang vom Empfänger | Nur nötig, wenn oXs auch Servos oder den internen Gyro steuern soll (sonst deaktiviert) |
+| `GPS_TX=<Pin>` | – | TX-Pin zum GPS-Modul (an GPS RX) | Standard: `28` (GPIO 28) |
+| `GPS_RX=<Pin>` | – | RX-Pin vom GPS-Modul (an GPS TX) | Standard: `29` (GPIO 29) |
+| `RTH=<Y/N>` | `RTH Active` | **RTH-Hauptschalter** | `Y` = RTH aktiv (Standard), `N` = RTH komplett aus (sendet immer `0`) |
+| `RTD=<Meter>` | `RTH Min Dist` | **Ziel-Kreisradius** um den Startpunkt | RC-Car (Test): `3`–`5` m \| Segler / Motormodell: `60`–`80` m |
+| `RTS=<km/h>` | `RTH Min Speed` | **Mindestgeschwindigkeit** für Lenkbefehle | RC-Car (Test): `1`–`3` km/h \| Segler / Motormodell: `5`–`12` km/h |
+| `RTO=<Y/N>` | `RTH Orbit` | **Rückflug-Modus** | `Y` = Orbit-Kreisflug (Standard), `N` = Direktflug zum Startpunkt |
+| `RTA=<Y/N>` | `RTH Adapt` | **Adaptive APPROACH-Lernfunktion** | `Y` = Dämpfung & Drehgeschwindigkeits-Lernen aktiv (Standard), `N` = klassisch |
+| `RTT=<Grad>` | `RTH Turn` | **Grenze zwischen `TURN` und `APPROACH`** | `20`–`90`° (Standard: `45`°). Darunter greift die feine Anflug-Regelung |
+| `RTG=<Prozent>` | `RTH Gain` | **Generelle Steuersignal-Verstärkung** | `20`–`300` % (Standard: `100` %). Passt die Ausschlagstärke an Sender/Modell an |
+| `SAVE` | – | **Einstellungen dauerhaft speichern** | Nach `SAVE` den RP2040 einmal neu starten (Strom trennen / Reset) |
 
-**Beispiel für eine Anpassung im Terminal (z. B. Segler mit 60 m Radius und 8 km/h Mindestgeschwindigkeit):**
+**Beispiel für eine Anpassung im Terminal (z. B. Segler mit 60 m Radius, 12 km/h Mindestgeschwindigkeit und aktiver Lernfunktion):**
 ```text
-RTD=60; RTS=8; SAVE
+RTH=Y; RTD=60; RTS=12; RTO=Y; RTA=Y; RTT=45; RTG=100; SAVE
 ```
+
+---
+
+## Fluglog-Diagnose über das ELRS-Sensorfeld `FM`
+
+Bei **ELRS / CRSF** überträgt oXs zusätzlich das Text-Telemetriefeld **`FM` (Flight Mode)**. Dadurch siehst du sowohl live auf dem Sender als auch nachträglich im **EdgeTX-Fluglog** exakt, welche Entscheidung der RTH-Algorithmus in jeder Sekunde getroffen hat:
+
+| Anzeige in `FM` | Bedeutung | Ruderbefehl |
+| :--- | :--- | :--- |
+| **`OFF`** | RTH-Funktion ist über `RTH=N` deaktiviert | `0` (Neutral) |
+| **`WAIT`** / **`WAIT_GPS`** | Warte auf gültigen 3D-GPS-Fix | `0` (Neutral) |
+| **`LOCKING`** | GPS stabil – 9-Sekunden-Einmessung des Startpunkts läuft | `0` (Neutral) |
+| **`LOW_SPD`** / **`LOW_STP`** | Fluggeschwindigkeit unter `RTS` (oder Positionsänderung zu klein) | `0` (Neutral) |
+| **`PILOT`** | Pilotenschutz aktiv (Modell befindet sich zu nah am Startpunkt) | `0` (Neutral) |
+| **`TURN`** | **Phase 1:** Starke Umkehrkurve auf den Einstiegspunkt (`|Winkel| > RTT`) | Aktiv (voll) |
+| **`APPROACH`** | **Phase 2:** Tangentialer Anflug auf den Zielkreis (mit adaptiver Dämpfung bei `RTA=Y`) | Aktiv (gedämpft) |
+| **`ORBIT`** | **Phase 3:** Kontinuierlicher Rechtskreis auf dem Zielradius | Aktiv (Kreis) |
+| **`DIRECT`** / **`ARRIVED`** | Direktflug-Modus (`RTO=N`) aktiv bzw. Zielradius erreicht | Aktiv / `0` |
 
 ---
 
 ## Firmware aufspielen
 
-1. Lade die passende Firmware-Datei für dein System (z. B. **`RTH_CRSF.uf2`** für ELRS/CRSF) unter [`Config`](https://github.com/Networker-001/oXs_on_RP2040-add-ons/tree/main/Config) herunter.
+1. Lade die passende Firmware-Datei für dein System (z. B. **`RTH_CRSF.uf2`** für ELRS/CRSF) unter [`Config`](https://github.com) herunter.
 2. Halte die **BOOT-Taste** auf dem RP2040-Board gedrückt, während du es per USB mit dem PC verbindest.
 3. Kopiere die heruntergeladene `.uf2`-Datei einfach auf das neu erscheinende Laufwerk `RPI-RP2`.
-4. Öffne **CoolTerm**, prüfe oder passe die Werte (wie `RTD` und `RTS`) an und speichere Änderungen mit `SAVE`.
+4. Öffne **CoolTerm**, prüfe oder passe die Werte (wie `RTD`, `RTS`, `RTA`, `RTT`, `RTG`) an und speichere Änderungen mit `SAVE`.
 
 ---
 
@@ -125,7 +156,7 @@ Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über de
 * **Stabilisierung:** Stelle sicher, dass beim Einschalten von RTH gleichzeitig dein Stabi/Gyro aktiv ist.
 
 > **Tipp zum Einfliegen:**  
-> Lege die Mischer-Gewichtung für das Seitenruder beim ersten Testflug auf einen Drehgeber oder seitlichen Schieber (z. B. `S1` / `LS`). So kannst du im Flug stufenlos testen, ab welchem Ausschlag das Modell ruhig und ohne Aufschaukeln kreist, und den ermittelten Wert danach fest im Mischer eintragen.
+> Lege die Mischer-Gewichtung für das Seitenruder beim ersten Testflug auf einen Drehgeber oder seitlichen Schieber (z. B. `S1` / `LS`) – oder passe im ELRS-Lua-Skript den Wert **`RTH Gain` (`RTG`)** an. So kannst du im Flug stufenlos testen, ab welchem Ausschlag das Modell ruhig und ohne Aufschaukeln kreist, und den ermittelten Wert danach fest speichern.
 
 > **Wichtiger Wirkrichtungstest vor dem Start:**  
 > Warte, bis im Telemetriefeld **`Sats`** ein **Wert ab `106`** angezeigt wird (Home-Position nach 9 Sekunden gespeichert), und gehe ca. `15–20 m` vom Startpunkt weg. Gehe zügig vorwärts, lege den RTH-Schalter um und prüfe, ob das Seitenruder so ausschlägt, dass das Modell eine **Rechtskurve** zurück zum Startpunkt einleitet. Lenkt es in die falsche Richtung, drehe einfach das Vorzeichen (`+` / `-`) bei der Mischer-Gewichtung um.
@@ -136,4 +167,4 @@ Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über de
 
 Für EdgeTX-Sender mit Farbdisplay steht ein passendes **GPS Homer Widget** zur Verfügung, das die aktuelle Position, Flugrichtung und Entfernung zum Home-Punkt übersichtlich auf dem Sender-Bildschirm anzeigt:
 
-* **Widget-Download & Anleitung:** **[EdgeTX GPS Homer Widget](https://github.com/Networker-001/Widgets/tree/main/EdgeTX/GPS%20Homer)**
+* **Widget-Download & Anleitung:** **[EdgeTX GPS Homer Widget](https://github.com)**
