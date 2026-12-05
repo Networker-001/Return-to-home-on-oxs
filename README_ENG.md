@@ -137,7 +137,7 @@ RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
 ## Ground Setup Aid (Before Home Lock) & Terminal Help
 
 * **Setup Aid in Unlocked State (`Sats < 20`):**  
-  As long as the home point has not yet been saved, oXs outputs a defined deflection of **`Full Left Deflection * RTG`** when the RTH switch is active (negative yaw values = left, positive = right):
+  As long as the home point has not yet been saved, oXs outputs a defined deflection of **`Full Right Deflection * RTG`** when the RTH switch is active (negative yaw values = left, positive = right):
   * **`RTG = 0`:** Sends exact **`0` (Neutral)** – ideal for cleanly aligning the **rudder center / trim** on the transmitter.
   * **`RTG = 1` to `10` (Default: `1`):** Scaling factor for the steering deflection – ideal for adjusting the **direction of action and desired turn deflection** on the model before launch.
 * **Built-in Terminal Help (`RTH=?`):**  
