@@ -133,7 +133,7 @@ RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
 ---
 ## Einstellhilfe am Boden (vor dem Home-Lock) & Terminal-Hilfe
 * **Einstellhilfe im nicht gelockten Zustand (`Sats < 20`):**  
-  Solange der Home-Punkt noch nicht gespeichert ist, gibt oXs bei aktivem RTH-Schalter einen definierten Ausschlag **`Vollausschlag Links * RTG`** aus (negative Yaw-Werte = Links, positive = Rechts):
+  Solange der Home-Punkt noch nicht gespeichert ist, gibt oXs bei aktivem RTH-Schalter einen definierten Ausschlag **`Vollausschlag Rechts * RTG`** aus (negative Yaw-Werte = Links, positive = Rechts):
   * **`RTG = 0`:** Sendet exakt **`0` (Neutral)** – ideal, um die **Ruder-Mitte / Trimmung** am Sender sauber abzugleichen.
   * **`RTG = 1` bis `10` (Standard: `1`):** Skalierungsfaktor für den Lenkausschlag – ideal, um vor dem Start **Wirkrichtung und gewünschten Kurvenausschlag** am Modell einzustellen.
 * **Integrierte Terminal-Hilfe (`RTH=?`):**  
