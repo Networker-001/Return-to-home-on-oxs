@@ -6,7 +6,7 @@ Ein einfaches, **kostengünstiges Return-to-Home (RTH) System** auf Basis des **
 
 >  **Hardware & Verkabelung:**  
 > Alle Details zum physischen Aufbau und Anschluss findest du hier:  
-> **[physical.md](physical.md)**
+> **[Physical.md](Physical.md)**
 >
 >  **Konfigurationsdatei:**  
 > Die `FrSky_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
