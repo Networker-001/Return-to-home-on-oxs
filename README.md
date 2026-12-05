@@ -4,12 +4,13 @@
 
 Ein einfaches, **kostengünstiges Return-to-Home (RTH) System** auf Basis des **Raspberry Pi RP2040** und **openXsensor (oXs)**. Es bringt dein Flugmodell auf Knopfdruck sicher zum Startpunkt zurück und lässt es dort zuverlässig kreisen – ganz ohne komplizierten Flight Controller.
 
-> **Zentraler Quellcode:**  
-> Den vollständigen Programmcode für dieses Projekt findest du im Haupt-Repository:  
-> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com/Networker-001/oXs_on_RP2040-add-ons)**
 > 
 > Die `FrSky_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
 > **[RTH on OXS / Config](/Config)**
+>
+> **Zentraler Quellcode:**  
+> Den vollständigen Programmcode für dieses Projekt findest du im Haupt-Repository:  
+> **[Networker-001/oXs_on_RP2040-add-ons](https://github.com/Networker-001/oXs_on_RP2040-add-ons)**
 ---
 
 ## Das Grundprinzip: Einfach, sicher und günstig
