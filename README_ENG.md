@@ -1,6 +1,6 @@
 # Low-Cost Return to Home (RTH) for openXsensor (RP2040)
 
-> **[English Version available here (README_ENG.md)](README_ENG.md)**
+> **[Deutsch Version verfügbar (README.md)](README.md)**
 
 ## *Optimized Version* *(As of: 2026-12-05 – including new RTH parameters, setup help & telemetry encoding)*
 
