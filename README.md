@@ -11,7 +11,7 @@
 > **[Physical.md](Physical.md)**
 >
 >  **Konfigurationsdatei:**  
-> Die `FrSky_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
+> Die `RTH_2_CRSF.uf2` Datei für dieses Projekt findest du im Config-Ordner:  
 > **[RTH on OXS / Config](/Config)**
 >
 > **Zentraler Quellcode:**  
