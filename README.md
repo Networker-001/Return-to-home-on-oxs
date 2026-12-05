@@ -72,8 +72,8 @@ Bei **ELRS / CRSF** überträgt oXs das Text-Telemetriefeld **`FM` (Flight Mode)
 | **`LOW_SPD`** / **`LOW_STP`** | Fluggeschwindigkeit unter `RTS` (oder Positionsänderung zu klein) | `0` (Neutral) |
 | **`PILOT`** | Pilotenschutz aktiv (Modell befindet sich zu nah am Startpunkt) | `0` (Neutral) |
 | **`TURN`** | **Phase 1:** Starke Umkehrkurve auf den Einstiegspunkt (`|Winkel| > RTT`) | Aktiv (voll) |
-| **`APPROACH`** | **Phase 2:** Tangentialer Anflug auf den Zielkreis (mit adaptiver Dämpfung bei `RTA=Y`) | Aktiv (gedämpft) |
-| **`ORBIT`** | **Phase 3:** Kontinuierlicher Rechtskreis auf dem Zielradius | Aktiv (Kreis) |
+| **`APPROACH`** | **Phase 2:** Tangentialer Anflug auf den Zielkreis \ | Aktiv (gedämpft) |
+| **`ORBIT`** | **Phase 3:** Kontinuierlicher Rechtskreis auf dem Zielradius () | Aktiv (Kreis) |
 ---
 
 ## Werkseitige Standard-Belegung (Beispiel `RTH_CRSF.uf2`)
