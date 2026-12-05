@@ -11,7 +11,7 @@
 > **[Physical.md](Physical.md)**
 >
 > **Configuration File:**  
-> The `FrSky_2_CRSF.uf2` file for this project can be found in the Config folder:  
+> The `RTH_2_CRSF.uf2` file for this project can be found in the Config folder:  
 > **[RTH on OXS / Config](/Config)**
 >
 > **Central Source Code:**  
