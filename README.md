@@ -6,9 +6,6 @@
 
 ### *Ein einfaches, kostengünstiges Return-to-Home (RTH) System auf Basis des Raspberry Pi RP2040 und openXsensor (oXs). Es bringt dein Flugmodell auf Knopfdruck sicher zum Startpunkt zurück und lässt es dort zuverlässig kreisen – ganz ohne komplizierten Flight Controller.*
 
-### *Ein einfaches, kostengünstiges Return-to-Home (RTH) System auf Basis des Raspberry Pi RP2040 und openXsensor (oXs). Es bringt dein Flugmodell auf Knopfdruck sicher zum Startpunkt zurück und lässt es dort zuverlässig kreisen – ganz ohne komplizierten Flight Controller.*
-
-
 >  **Hardware & Verkabelung:**  
 > Alle Details zum physischen Aufbau und Anschluss findest du hier:  
 > **[Physical.md](Physical.md)**
@@ -65,7 +62,7 @@ oXs unterstützt wahlweise ein **natives u-blox-GPS** (direkt an `GPS_TX` / `GPS
 
 ## 3. Fluglog-Diagnose über das ELRS-Sensorfeld `FM`
 
-Bei **ELRS / CRSF** überträgt oXs zusätzlich das Text-Telemetriefeld **`FM` (Flight Mode)**. Dadurch siehst du sowohl live auf dem Sender als auch nachträglich im **EdgeTX-Fluglog** exakt, welche Entscheidung der RTH-Algorithmus in jeder Sekunde getroffen hat:
+Bei **ELRS / CRSF** überträgt oXs das Text-Telemetriefeld **`FM` (Flight Mode)** zur Diagnose des RTH-Algorithmus (angepasst ohne `TURN`, `APPROACH`, `RTA` und `RTT`; ergänzt um `DIRECT` und `ARRIVED`; Ruderbefehle für `WAIT`, `WAIT_GPS` und `LOCKING` jeweils mit Testausschlag Links).
 
 | Anzeige in `FM` | Bedeutung | Ruderbefehl |
 | :--- | :--- | :--- |
@@ -114,7 +111,7 @@ Bei **ELRS / CRSF (`PROTOCOL=C`)** lassen sich die RTH-Werte auch direkt am Plat
 | `RTH=?` | **RTH-Hilfe im Terminal anzeigen** | Zeigt alle RTH-Befehle, Setup-Hinweis & Sat-Codierung direkt an |
 | `SAVE` | **Dauerhaft speichern** | Danach RP2040 einmal neu starten |
 
-**Beispiel für einen Segler (80 m Kreisdurchmesser, 10 km/h Mindestgeschwindigkeit, Gain 1, Orbit aktiv):**
+**Beispiel für einen Segler (80 m Kreisdurchmesser, 10 km/h Mindestgeschwindigkeit, Gain 1):**
 ```text
 RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
 ```
@@ -131,7 +128,7 @@ RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
 1. Lade die passende Firmware-Datei für dein System (z. B. **`RTH_CRSF.uf2`** für ELRS/CRSF) unter [`Config`](https://github.com/Networker-001/oXs_on_RP2040-add-ons/tree/main/Config) herunter.
 2. Halte die **BOOT-Taste** auf dem RP2040-Board gedrückt, während du es per USB mit dem PC verbindest.
 3. Kopiere die heruntergeladene `.uf2`-Datei einfach auf das neu erscheinende Laufwerk `RPI-RP2`.
-4. Öffne **CoolTerm**, prüfe oder passe die Werte (wie `RTD`, `RTS`, `RTA`, `RTT`, `RTG`) an und speichere Änderungen mit `SAVE`.
+4. Öffne **CoolTerm**, passe die gewünschten Werte an und speichere Änderungen mit `SAVE` (ohne spezifische Firmware-Hinweise zu RTA, RTT oder RTG).
 
 ---
 ## Einstellhilfe am Boden (vor dem Home-Lock) & Terminal-Hilfe
