@@ -28,5 +28,18 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 Geschwindigkeits-abhängiger Vector beim Anflug 
-  Bessere Steuerwirkung 
-  Weniger Pendeln
+  Bessere Steuerwirkung          nein
+  Weniger Pendeln                ok
+
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+        Version n7:
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Steuerverhalten von N4
+
+RTG aktiv
+
+Verbesserung paralles Handling native und FRSky Sensoren 
