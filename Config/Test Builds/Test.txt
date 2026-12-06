@@ -5,3 +5,12 @@
 Erproben des Verstärkunsfaktors in der Praxis
 
 Erbroben des Ausschlagwertes beim Start zur Einstellung der Ruderrichtung und Ausschlages
+
+Überprüfen SAT Anzahl 
+   >10 = fix + Satelliten -5
+   >20 = Homeset + Satteliten -5
+
+Überprüfen Höhen Nullung
+  Nullung GPS Höhe bei Homeset
+  Nullung FRSky Baro
+  Nullung Baro Höhe
