@@ -1,16 +1,32 @@
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+      Version n5:
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
 Überprüfen der Anflugkurve 
-  mit stärkeren Turn
-  frühzeitigem Einschwenken auf den Orbit
+  mit stärkeren Turn ok
+  frühzeitigem Einschwenken auf den Orbit nein
 
-Erproben des Verstärkunsfaktors in der Praxis
+Erproben des Verstärkunsfaktors in der Praxis Edgetx ok
 
-Erbroben des Ausschlagwertes beim Start zur Einstellung der Ruderrichtung und Ausschlages
+Erproben des Ausschlagwertes beim Start zur Einstellung der Ruderrichtung und Ausschlages ok
 
 Überprüfen SAT Anzahl 
-   >10 = fix + Satelliten -5
-   >20 = Homeset + Satteliten -5
+   >10 = fix + Satelliten -5     ok
+   >20 = Homeset + Satteliten -5 ok
 
 Überprüfen Höhen Nullung
-  Nullung GPS Höhe bei Homeset
-  Nullung FRSky Baro
-  Nullung Baro Höhe
+  Nullung GPS Höhe bei Homeset   ok
+  Nullung FRSky Baro             ok
+  Nullung Baro Höhe              ok
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+        Version n6:
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Geschwindigkeits-abhängiger Vector beim Anflug 
+  Bessere Steuerwirkung 
+  Weniger Pendeln
