@@ -157,13 +157,18 @@ Create a new input (e.g., `I:RTH`):
 * **Weight:** `100%`
 * **Offset:** `0` *(at exact `0%` stick center)*
 
-### Step 2: Mix onto Rudder and Aileron (Mixes)
+### Step 2: Mixing onto Rudder and Ailerons (Mixes)
 
-In the mixes for rudder and aileron, add a line for each that is activated via your **RTH switch** (Multiplex: **Add**, so that your control sticks always take priority):
+Add a mix line to both the rudder and aileron channels, activated by your **RTH switch** (Mix type: **Add**, so your control sticks always retain full priority). Also make sure that your **stabilizer / gyro** is active whenever RTH is switched on.
 
-* **Rudder:** `I:RTH` with **`25%` to `40%` weight** as a starting value for gliders *(for RC car ground tests: `30%`)*.
-* **Aileron (optional):** `I:RTH` with **`10%` to `20%` weight** for a clean bank angle without skidding.
-* **Stabilization:** Make sure that your stabilizer/gyro is active at the same time when switching on RTH.
+| Test Vehicle / Model Type | `RTG` (Gain) | `RTD` (Diameter) | `RTS` (Min. Speed) | Rudder / Steering Mix | Aileron Mix |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RC Car (Ground Test)** | `1` *(max. 10% deflection)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30%`** | – |
+| **2.40 m Glider** *(similar to MPX Heron)* | `1` *(max. 10% deflection)* | `80` *(80 m)* | `12` *(12 km/h)* | **`100%`** | **`100%`** |
+| *model ...* | | | | | |
+
+> *Note: This table will be gradually expanded with additional proven setup values from real-world flight testing.*
+
 
 > **Maiden Flight Tuning Tip:**  
 > For the first test flight, assign the rudder mix weight to a rotary knob or side slider (e.g., `S1` / `LS`) – or adjust the **RTH Gain (`RTG`)** value in the ELRS Lua script. This allows you to continuously test in flight at which deflection the model circles smoothly without oscillating, and then permanently save the determined value afterward.
