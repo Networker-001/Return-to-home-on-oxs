@@ -150,10 +150,16 @@ Lege einen neuen Input an (z. B. `I:RTH`):
 * **Offset:** `0` *(auf exakt `0%` Knüppelmitte)*
 
 ### Schritt 2: Auf Seiten- und Querruder mischen (Mischer)
-Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über deinen **RTH-Schalter** aktiviert wird (Mischertyp: **Addieren**, damit deine Knüppel jederzeit Vorrang haben):
-* **Seitenruder:** `I:RTH` mit **`25%` bis `40%` Gewichtung** als Startwert beim Segler *(für RC-Car-Tests am Boden: `30%`)*.
-* **Querruder (optional):** `I:RTH` mit **`10%` bis `20%` Gewichtung** für eine saubere Kurvenneigung ohne Schieben.
-* **Stabilisierung:** Stelle sicher, dass beim Einschalten von RTH gleichzeitig dein Stabi/Gyro aktiv ist.
+
+Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über deinen **RTH-Schalter** aktiviert wird (Mischertyp: **Addieren**, damit deine Knüppel jederzeit Vorrang haben). Stelle außerdem sicher, dass beim Einschalten von RTH gleichzeitig deine **Stabilisierung (Stabi / Gyro)** aktiv ist.
+
+| Testobjekt / Modelltyp | `RTG` (Gain) | `RTD` (Durchmesser) | `RTS` (Min. Speed) | Mischer Seite / Lenkung | Mischer Querruder |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RC-Car (Bodentest)** | `1` *(max. 10 % Ausschlag)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30 %`** | – |
+| **2,40 m Segler** *(ähnlich MPX Heron)* | `1` *(max. 10 % Ausschlag)* | `80` *(80 m)* | `12` *(12 km/h)* | **`100 %`** | **`100 %`** |
+| *Dein Modell ...* | | | | | |
+
+> *Hinweis: Diese Tabelle wird nach und nach mit weiteren erprobten Einstellwerten aus der Flugpraxis ergänzt.*
 
 > **Tipp zum Einfliegen:**  
 > Lege die Mischer-Gewichtung für das Seitenruder beim ersten Testflug auf einen Drehgeber oder seitlichen Schieber (z. B. `S1` / `LS`) – oder passe im ELRS-Lua-Skript den Wert **`RTH Gain` (`RTG`)** an. So kannst du im Flug stufenlos testen, ab welchem Ausschlag das Modell ruhig und ohne Aufschaukeln kreist, und den ermittelten Wert danach fest speichern.
