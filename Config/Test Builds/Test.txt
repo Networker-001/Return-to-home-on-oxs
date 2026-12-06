@@ -1,1 +1,7 @@
+Überprüfen der Anflugkurve 
+  mit stärkeren Turn
+  frühzeitigem Einschwenken auf den Orbit
 
+Erproben des Verstärkunsfaktors in der Praxis
+
+Erbroben des Ausschlagwertes beim Start zur Einstellung der Ruderrichtung und Ausschlages
