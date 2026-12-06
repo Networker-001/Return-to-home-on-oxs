@@ -44,7 +44,8 @@ Im Gegensatz zu ausgewachsenen Autopiloten (wie INAV oder ArduPilot) bleibt dies
 
 ## So funktioniert der Rückflug in der Praxis
 
-![Flugbahn Diagramm](images/approach.jpg)
+![Flugbahn Diagramm](images/RTH.jpg)
+
 *Das Modell steuert den Zielkreis tangential an und geht am Kreisrand in einen Rechtskreis über.*
 
 ## 1. Zwei unterstützte GPS-Varianten & Satelliten-Codierung (`Sats`)
