@@ -1,6 +1,7 @@
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
       Version n5:
+      Piko Version !!
 
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -24,6 +25,7 @@ Erproben des Ausschlagwertes beim Start zur Einstellung der Ruderrichtung und Au
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         Version n6:
+        Piko Version !!
 
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -35,6 +37,7 @@ Geschwindigkeits-abhängiger Vector beim Anflug
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         Version n7:
+        Piko Version !!
 
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -43,3 +46,18 @@ Steuerverhalten von N4
 RTG aktiv
 
 Verbesserung paralles Handling native und FRSky Sensoren 
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+        Version n8:
+        Zero Version
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Steuerverhalten von N4
+
+RTG aktiv
+
+Verbesserung paralles Handling native und FRSky Sensoren 
+
+
