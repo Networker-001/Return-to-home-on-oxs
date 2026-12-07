@@ -114,7 +114,7 @@ Bei **ELRS / CRSF (`PROTOCOL=C`)** lassen sich die RTH-Werte auch direkt am Plat
 
 **Beispiel für einen Segler (80 m Kreisdurchmesser, 10 km/h Mindestgeschwindigkeit, Gain 1):**
 ```text
-RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
+RTH=Y; RTD=80; RTS=10; RTG=10; SAVE
 ```
 ### Kurzanleitung für CoolTerm
 1. Verbinde den RP2040 per USB-Kabel mit dem PC und starte **CoolTerm**.
