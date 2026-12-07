@@ -2,7 +2,7 @@
 
 > **[English Version available here (README_ENG.md)](README_ENG.md)**
 
-## *Optimierte Version* *(Stand: 05.12.2026 – inklusive neuer RTH-Parameter, Setup-Hilfe & Telemetrie-Codierung)*
+## *Optimierte Version* *(Stand: 07.12.2026 – neue RTG und Mischer Werte Version n10*
 
 ### *Ein einfaches, kostengünstiges Return-to-Home (RTH) System auf Basis des Raspberry Pi RP2040 und openXsensor (oXs). Es bringt dein Flugmodell auf Knopfdruck sicher zum Startpunkt zurück und lässt es dort zuverlässig kreisen – ganz ohne komplizierten Flight Controller.*
 
@@ -88,7 +88,7 @@ Bei **ELRS / CRSF** überträgt oXs das Text-Telemetriefeld **`FM` (Flight Mode)
 | **RTH-Hauptschalter (RTH)** | **Aktiv (`Y`)** | `RTH=Y` |
 | **Zielkreis-Durchmesser (RTD)** | **80 m** *(40 m Radius)* | `RTD=80` |
 | **Mindestgeschwindigkeit (RTS)** | **3 km/h** | `RTS=3` |
-| **RTH-Verstärkungsfaktor (RTG)** | **1** *(Bereich `0`–`10`)* | `RTG=1` |
+| **RTH-Verstärkungsfaktor (RTG)** | **10** *(Bereich `0`–`10`)* | `RTG=10` |
 | **Primärer RC-Eingang (PRI)** | Deaktiviert (`255`) | `PRI=255` |
 | **Protokoll-Konverter-Pin (CONV_PIN)** | Deaktiviert (`255`) | `CONV_PIN=255` |
 
@@ -108,7 +108,7 @@ Bei **ELRS / CRSF (`PROTOCOL=C`)** lassen sich die RTH-Werte auch direkt am Plat
 | `RTH=<Y/N>` | **RTH-Hauptschalter** | `Y` = Aktiv (Standard), `N` = Aus (sendet immer `0`) |
 | `RTD=<1-255>` | **Zielkreis-Durchmesser** um Startpunkt | RC-Car: `6`–`10` m \| Segler / Motormodell: `80`–`120` m |
 | `RTS=<1-255>` | **Mindestgeschwindigkeit** für Lenkung | RC-Car: `1`–`3` km/h \| Segler / Motormodell: `8`–`12` km/h |
-| `RTG=<0-10>` | **RTH-Verstärkungsfaktor** | `0` = Mitte/Trim (kein Ausschlag), `1`–`10` = Ausschlagfaktor (Standard: `1`) |
+| `RTG=<0-10>` | **RTH-Verstärkungsfaktor** | `0` = Mitte/Trim (kein Ausschlag), `1`–`10` = Ausschlagfaktor (Standard: `10`) |
 | `RTH=?` | **RTH-Hilfe im Terminal anzeigen** | Zeigt alle RTH-Befehle, Setup-Hinweis & Sat-Codierung direkt an |
 | `SAVE` | **Dauerhaft speichern** | Danach RP2040 einmal neu starten |
 
@@ -136,13 +136,13 @@ RTH=Y; RTD=80; RTS=10; RTG=1; SAVE
 * **Einstellhilfe im nicht gelockten Zustand (`Sats < 20`):**  
   Solange der Home-Punkt noch nicht gespeichert ist, gibt oXs bei aktivem RTH-Schalter einen definierten Ausschlag **`Maximaler Steuerausschlag Rechts * RTG`** aus (negative Yaw-Werte = Links, positive = Rechts):
   * **`RTG = 0`:** Sendet exakt **`0` (Neutral)** – ideal, um die **Ruder-Mitte / Trimmung** am Sender sauber abzugleichen.
-  * **`RTG = 1` bis `10` (Standard: `1`):** Skalierungsfaktor für den Lenkausschlag – ideal, um vor dem Start **Wirkrichtung und gewünschten Kurvenausschlag** am Modell einzustellen.
+  * **`RTG = 1` bis `10` (Standard: `10`):** Skalierungsfaktor für den Lenkausschlag – ideal, um vor dem Start **Wirkrichtung und gewünschten Kurvenausschlag** am Modell einzustellen.
 * **Integrierte Terminal-Hilfe (`RTH=?`):**  
   Gib im USB-Terminal **`RTH=?`** ein, um jederzeit die RTH-Befehlsübersicht und die Satelliten-Codierung direkt vom RP2040 abzurufen.
   
 ## Beispiel: Einrichtung im Sender (EdgeTX / OpenTX)
 
-oXs überträgt das Lenksignal über den Standard-Telemetriewert **`GPS Home Bearing` (`Bear`)** oder im Feld **`YAW` bei CRSF** im Bereich von `-180` bis `+180` (wobei **`0` genau Geradeaus / Neutral** entspricht). Parallel erfolgt die Übertragung im Sensor `YAW`.
+oXs überträgt das Lenksignal über den Standard-Telemetriewert **`GPS Home Bearing` (`5102`)** oder im Feld **`YAW` bei CRSF** im Bereich von `-100` bis `+100` (wobei **`0` genau Geradeaus / Neutral** entspricht). Parallel erfolgt die Übertragung im Sensor `YAW`.
 
 ### Schritt 1: Telemetriesignal zentrieren (Inputs)
 Lege einen neuen Input an (z. B. `I:RTH`):
@@ -156,8 +156,8 @@ Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über de
 
 | Testobjekt / Modelltyp | `RTG` (Gain) | `RTD` (Durchmesser) | `RTS` (Min. Speed) | Mischer Seite / Lenkung | Mischer Querruder |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **RC-Car (Bodentest)** ELRS EDGETX| `1` *(max. 10 % Ausschlag)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30 %`** | – |
-| **2,40 m Segler** *(ähnlich MPX Heron)* ELRS ETHOS | `1` *(max. 10 % Ausschlag)* | `80` *(80 m)* | `12` *(12 km/h)* | **`100 %`** | **`100 %`** |
+| **RC-Car (Bodentest)** ELRS EDGETX| `10` *(max. 10 % Ausschlag)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30 %`** | – |
+| **2,40 m Segler** *(ähnlich MPX Heron)* ELRS ETHOS | `10` *(max. 10 % Ausschlag)* | `80` *(80 m)* | `12` *(12 km/h)* | **`50 %`** | **`30 %`** |
 | *Dein Modell ...* | | | | | |
 
 > *Hinweis: Diese Tabelle wird nach und nach mit weiteren erprobten Einstellwerten aus der Flugpraxis ergänzt.*
