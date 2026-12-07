@@ -1,4 +1,6 @@
+---
 ## Version n5 – Piko Version ❗
+---
 
 * **Überprüfen der Anflugkurve**
   * [x] mit stärkerem Turn
@@ -14,47 +16,47 @@
   * [x] Nullung Baro-Höhe
 
 ---
-
 ## Version n6 – Piko Version ❗
+---
 
 * **Geschwindigkeitsabhängiger Vector beim Anflug**
   * [ ] Bessere Steuerwirkung *(nein)*
   * [x] Weniger Pendeln
 
 ---
-
 ## Version n7 – Piko Version ❗
-
-* [x] Steuerverhalten von N4
-* [ ] RTG aktiv
-* [x] Verbesserung paralleles Handling native und FrSky Sensoren
-
 ---
 
+* [ ] Steuerverhalten von N4
+* [ ] RTG aktiv
+* [ ] Verbesserung paralleles Handling native und FrSky Sensoren
+
+---
 ## Version n8 – Zero Version
+---
 
 > ⚠️ **Defekt!**
 
 ---
-
 ## Version n9 – Zero Version
+---
 
 * [x] Steuerverhalten von N4
 * [x] RTG aktiv
 * [x] Verbesserung paralleles Handling native und FrSky Sensoren
 * [x] RTG-Wert 10 Standard
-* [-] Rechts-Ausschlag beim Booten 
+* [-] Rechts-Ausschlag beim Booten *(nein)*
 
 ---
-
 ## Version n10 – Zero Version
+---
 
 * [x] RTG-Wert 10 Standard
 * [-] Rechts-Ausschlag beim Booten *(zu gering)*
 
 ---
-
 ## Version n11 – Zero Version
+---
 
 * [x] RTG-Wert 10 Standard
-* [x] Rechts-Ausschlag beim Booten *(Faktor 10 größer)*
+* [ ] Rechts-Ausschlag beim Booten *(Faktor 10 größer)*
