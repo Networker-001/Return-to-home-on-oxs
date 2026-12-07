@@ -3,7 +3,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
       Version n5:
       Piko Version !!
 
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 Überprüfen der Anflugkurve 
   mit stärkeren Turn ok
@@ -27,8 +26,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         Version n6:
         Piko Version !!
 
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
 Geschwindigkeits-abhängiger Vector beim Anflug 
   Bessere Steuerwirkung          nein
   Weniger Pendeln                ok
@@ -39,7 +36,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         Version n7:
         Piko Version !!
 
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 Steuerverhalten von N4
 
@@ -52,7 +48,14 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         Version n8:
         Zero Version
 
+defekt!
+
+
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+        Version n9:
+        Zero Version
+
 
 Steuerverhalten von N4
 
