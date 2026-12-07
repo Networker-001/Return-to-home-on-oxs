@@ -29,38 +29,36 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 Geschwindigkeits-abhängiger Vector beim Anflug 
   Bessere Steuerwirkung          nein
   Weniger Pendeln                ok
-
-
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         Version n7:
         Piko Version !!
 
-
 Steuerverhalten von N4
-
 RTG aktiv
-
 Verbesserung paralles Handling native und FRSky Sensoren 
-
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         Version n8:
         Zero Version
-
 defekt!
-
-
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
         Version n9:
         Zero Version
 
+Steuerverhalten von N4  ok
+RTG aktiv               ok
+Verbesserung paralles Handling native und FRSky Sensoren ok
+RTG Wert 10 standard    ok
+Rechts Ausschlag beim Booten nein
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-Steuerverhalten von N4
+        Version n10:
+        Zero Version
 
-RTG aktiv
+RTG Wert 10 standard    ok
+Rechts Ausschlag beim Booten ja
 
-Verbesserung paralles Handling native und FRSky Sensoren 
 
 
