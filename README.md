@@ -156,8 +156,8 @@ Füge in den Mischern für Seite und Quer jeweils eine Zeile hinzu, die über de
 
 | Testobjekt / Modelltyp | `RTG` (Gain) | `RTD` (Durchmesser) | `RTS` (Min. Speed) | Mischer Seite / Lenkung | Mischer Querruder |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **RC-Car (Bodentest)** | `1` *(max. 10 % Ausschlag)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30 %`** | – |
-| **2,40 m Segler** *(ähnlich MPX Heron)* | `1` *(max. 10 % Ausschlag)* | `80` *(80 m)* | `12` *(12 km/h)* | **`100 %`** | **`100 %`** |
+| **RC-Car (Bodentest)** ELRS EDGETX| `1` *(max. 10 % Ausschlag)* | `4` *(4 m)* | `1` *(1 km/h)* | **`30 %`** | – |
+| **2,40 m Segler** *(ähnlich MPX Heron)* ELRS ETHOS | `1` *(max. 10 % Ausschlag)* | `80` *(80 m)* | `12` *(12 km/h)* | **`100 %`** | **`100 %`** |
 | *Dein Modell ...* | | | | | |
 
 > *Hinweis: Diese Tabelle wird nach und nach mit weiteren erprobten Einstellwerten aus der Flugpraxis ergänzt.*
