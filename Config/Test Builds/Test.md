@@ -45,4 +45,12 @@
 ## Version n11 – Zero Version
 
 * **X** &nbsp; RTG-Wert 10 Standard
-* **X** &nbsp; Rechts-Ausschlag beim Booten *(Faktor 10 größer)*
+* **0** &nbsp; Rechts-Ausschlag beim Booten *(Faktor 10 größer)*
+
+## Version n12 – Zero Version
+
+* **X** &nbsp; Natives GPS überarbeitet 
+* **X** &nbsp; RTG-Wert 10 Standard
+* **X** &nbsp; Rechts-Ausschlag beim Hochlaufen ohne Zappeln
+* **X** &nbsp; Unterstützung vom M10 und 115200 Baud
+
