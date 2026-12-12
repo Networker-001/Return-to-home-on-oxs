@@ -52,5 +52,5 @@
 * **X** &nbsp; Natives GPS überarbeitet 
 * **X** &nbsp; RTG-Wert 10 Standard
 * **X** &nbsp; Rechts-Ausschlag beim Hochlaufen ohne Zappeln
-* **X** &nbsp; Unterstützung vom M10 und 115200 Baud
+* **X** &nbsp; Unterstützung von M10 und 115200 Baud
 
