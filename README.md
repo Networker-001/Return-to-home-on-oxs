@@ -37,6 +37,11 @@ Im Gegensatz zu ausgewachsenen Autopiloten (wie INAV oder ArduPilot) bleibt dies
 ![Hardware Übersicht](/Aufbau.md)
 *Typischer Aufbau: RP2040-Zero, GPS-Modul.*
 
+| ![RTH_mit GPS](immages/RTH_GPS.jpg) | ![Beschreibung Bild 2](immages/bild2.jpg) |
+| :---: | :---: |
+| *Optionale Bildunterschrift 1* | *Optionale Bildunterschrift 2* |
+
+
 ![RC-Car Testträger](images/RTH_Car.jpg)
 *Gefahrloser Bodentest: Überprüfung von Kreisradius und Lenkrichtung auf einem RC-Car.*
 
