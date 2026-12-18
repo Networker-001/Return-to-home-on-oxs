@@ -2,7 +2,10 @@
 
 > **[English Version available here (README_ENG.md)](README_ENG.md)**
 
-## *Optimierte Version* *(Stand: 12.12.2026 – neue RTG und Mischer Werte Unterstützung von M10 und 115200 Baud Version n12*
+## Aktuelle Version: n16 *(Stand: 18.12.2026)*
+
+* **Neue RTH- und STABI-Unterstützung** über `YAW`, `ROLL` und `PITCH`
+* **GPS M10** und **115200 Baud** Version
 
 ### *Ein einfaches, kostengünstiges Return-to-Home (RTH) System auf Basis des Raspberry Pi RP2040 und openXsensor (oXs). Es bringt dein Flugmodell auf Knopfdruck sicher zum Startpunkt zurück und lässt es dort zuverlässig kreisen – ganz ohne komplizierten Flight Controller.*
 
