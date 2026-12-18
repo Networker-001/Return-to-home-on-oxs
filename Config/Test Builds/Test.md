@@ -54,3 +54,8 @@
 * **X** &nbsp; Rechts-Ausschlag beim Hochlaufen ohne Zappeln
 * **X** &nbsp; Unterstützung von M10 und 115200 Baud
 
+## Version n16 – Zero Version
+
+* **X** &nbsp; Natives GPS M 10 überarbeitet 
+* **X** &nbsp; Groundspeed bei M10
+* **X** &nbsp; Gyro sendet Steuerkommandos auf Rool und Pitch
