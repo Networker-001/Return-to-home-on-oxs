@@ -59,3 +59,10 @@
 * **X** &nbsp; Natives GPS M 10 überarbeitet 
 * **X** &nbsp; Groundspeed bei M10
 * **X** &nbsp; Gyro sendet Steuerkommandos auf Rool und Pitch
+
+## Version N19 – Zero Version
+
+* **X** &nbsp; Natives GPS M 10 überarbeitet 
+* **X** &nbsp; Groundspeed bei M10
+* **?** &nbsp; Gyro sendet Steuerkommandos auf Rool und Pitch
+* **?** &nbsp; leichtes negatives Pitch bei Annäherung an min Speed
